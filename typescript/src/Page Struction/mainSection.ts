@@ -33,18 +33,28 @@ export const mainSection = async () => {
         card.innerHTML = ""
         data = await getApi();
         data.result.forEach((element:Array<number>) => {
+            const colorContainer = document.createElement("section")
+            colorContainer.classList = "flex flex-col"
             const colors = document.createElement("div")
+            const pHex = document.createElement("p")
+            pHex.innerText = rgbHex(element[0], element[1], element[2])
             colors.classList = "w-36 h-36 lg:w-52 lg:h-52"
             colors.style = `background-color: rgb(${element[0]},${element[1]},${element[2]});`
-            card.append(colors,buttons)
+            colorContainer.append(colors, pHex)
+            card.append(colorContainer,buttons)
         });
     })
     console.log(data)
     data.result.forEach((element:Array<number>) => {
+        const colorContainer = document.createElement("section")
+        colorContainer.classList = "flex flex-col"
         const colors = document.createElement("div")
+        const pHex = document.createElement("p")
+        pHex.innerText = rgbHex(element[0], element[1], element[2])
         colors.classList = "w-36 h-36 lg:w-52 lg:h-52"
         colors.style = `background-color: rgb(${element[0]},${element[1]},${element[2]});`
-        card.append(colors,buttons)
+        colorContainer.append(colors, pHex)
+        card.append(colorContainer,buttons)
     });
 
     const saveBtn = document.createElement("button")
