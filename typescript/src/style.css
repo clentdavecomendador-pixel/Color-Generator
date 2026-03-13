@@ -1,0 +1,11 @@
+@import url('https://fonts.googleapis.com/css2?family=Karla:ital,wght@0,200..800;1,200..800&display=swap');
+@import "tailwindcss";
+
+
+@theme {
+    --font-Karla: "Karla", sans-serif;
+
+    --color-body-background-color: #1E1E1E;
+    --color-main-background-color: #212121;
+    --color-text-color: #FFFFFF;
+}
